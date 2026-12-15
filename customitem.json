@@ -276,5 +276,73 @@
       "headFrames": [],
       "headTicks": 1
     }
+  },
+  "appearances": {
+    "15a9d203-6816-4c0a-bfc2-766dea430496": {
+      "item": "minecraft:chainmail_chestplate"
+    },
+    "15d07d32-bfe1-4ce5-b710-7e62e81618fb": {
+      "item": "minecraft:leather_boots",
+      "dye": 1889508
+    },
+    "366ea55d-4cd6-42e6-8e23-b64fc8473096": {
+      "item": "minecraft:player_head",
+      "headHash": "61900b1191b11f38a8d3c48b5ad9527c82fa93928431be7202004e8f3b2573b1"
+    },
+    "3b8ea786-bf57-4828-aa20-6bd10d6f4e7c": {
+      "item": "minecraft:leather_leggings",
+      "dye": 6107065
+    },
+    "450c6ec5-8545-4bb6-92d4-1c4b4126cdd2": {
+      "item": "minecraft:leather_leggings",
+      "dye": 1550532
+    },
+    "45d828d3-f4c1-4e4b-a272-afef3a6564b4": {
+      "item": "minecraft:leather_boots",
+      "dye": 9005512
+    },
+    "4baf6f7d-2933-472a-930a-86179c94b5a4": {
+      "item": "minecraft:leather_chestplate",
+      "dye": 1545156
+    },
+    "4e12d900-145a-44ba-b1a3-57a544cb4a8e": {
+      "item": "minecraft:leather_boots",
+      "dye": 9005512
+    },
+    "6a7180f1-4e43-47dd-af87-c981971e8a98": {
+      "item": "minecraft:leather_leggings",
+      "dye": 15162428
+    },
+    "79fca082-31e9-4653-b5b2-10884e96f26d": {
+      "item": "minecraft:player_head",
+      "headHash": "9eac035816a0c620d56dcd9a9a1664f82b0d6b7509d623a49d6655ad47d4b210"
+    },
+    "a7e2e778-2aed-4e49-a1f8-58e231642e8d": {
+      "item": "minecraft:golden_sword",
+      "model": "hypixel_skyblock:item/events/april_fools/ragnarock"
+    },
+    "b141369b-3a14-4ea5-980f-39367f2333d0": {
+      "item": "minecraft:leather_chestplate",
+      "dye": 1545156
+    },
+    "b48687ec-7352-424f-93cf-f69825b5eb57": {
+      "item": "minecraft:player_head",
+      "headHash": "548a4326902085ea14a8ab95c9d9effa2ef9a1be493f9de8fed0621d7617c0ee"
+    },
+    "cd1cfdc1-4988-4588-8ed8-05d531910726": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "d9e347ca-15a2-4c5b-a9d9-2f0cfc74301c": {
+      "item": "minecraft:player_head",
+      "headHash": "5ec3664a442bfff692a90c0d88e7ec215c10646ca8e221e188e7b1b055d4de13"
+    },
+    "de2bb500-3c0e-407c-8236-831e4b9e7255": {
+      "item": "minecraft:leather_chestplate",
+      "dye": 16739083
+    },
+    "ee96d7fb-a32a-4c05-8801-0225ed6112a1": {
+      "item": "minecraft:player_head",
+      "headHash": "959536eb91e602c972649fec4a06a155207dfa5cfc9814435500a88323cde17f"
+    }
   }
 }
