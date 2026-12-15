@@ -293,20 +293,10 @@
       "skyblockId": "WITHER_GOGGLES",
       "skinHash": "d7a632905c94e8eb1ce82452949869f39533706353c079d05a5685194a97af41"
     },
-    "3b8ea786-bf57-4828-aa20-6bd10d6f4e7c": {
-      "item": "minecraft:leather_leggings",
-      "dye": 6107065,
-      "skyblockId": "SPEED_WITHER_LEGGINGS"
-    },
     "450c6ec5-8545-4bb6-92d4-1c4b4126cdd2": {
       "item": "minecraft:leather_leggings",
       "dye": 1550532,
       "skyblockId": "WISE_WITHER_LEGGINGS"
-    },
-    "45d828d3-f4c1-4e4b-a272-afef3a6564b4": {
-      "item": "minecraft:leather_boots",
-      "dye": 9005512,
-      "skyblockId": "SPEED_WITHER_BOOTS"
     },
     "4baf6f7d-2933-472a-930a-86179c94b5a4": {
       "item": "minecraft:leather_chestplate",
