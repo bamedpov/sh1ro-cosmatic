@@ -246,7 +246,7 @@
       "endColor": "FFFFFF",
       "model": "",
       "glint": "default",
-      "dye": "000000",
+      "dye": "B2FFFF",
       "dyeFrames": [],
       "headTexture": "",
       "headFrames": [],
@@ -350,6 +350,16 @@
       "headHash": "959536eb91e602c972649fec4a06a155207dfa5cfc9814435500a88323cde17f",
       "skyblockId": "DIAMOND_NECRON_HEAD",
       "skinHash": "21698838c2c6e283b8ffb2e2d22d9609e812ee8bffe4e311df83553e05a48ab0"
+    },
+    "4e12d900-145a-44ba-b1a3-57a544cb4a8e": {
+      "item": "minecraft:leather_boots",
+      "dye": 9005512,
+      "skyblockId": "SPEED_WITHER_BOOTS"
+    },
+    "45d828d3-f4c1-4e4b-a272-afef3a6564b4": {
+      "item": "minecraft:leather_boots",
+      "dye": 9005512,
+      "skyblockId": "SPEED_WITHER_BOOTS"
     }
   }
 }
