@@ -1,1 +1,1 @@
-# sh1ro-nicknames
+# sh1ro-cosmatic
