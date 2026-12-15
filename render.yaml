@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: sh1ro-sa-irc
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: node --check relay.mjs
+    startCommand: node relay.mjs
+    healthCheckPath: /health
+    autoDeployTrigger: off
