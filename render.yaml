@@ -8,3 +8,6 @@ services:
     startCommand: node relay.mjs
     healthCheckPath: /health
     autoDeployTrigger: off
+    envVars:
+      - key: SA_IRC_ADMIN_TOKEN
+        sync: false

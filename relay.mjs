@@ -1,10 +1,27 @@
 import { createServer } from 'node:http';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 
 const epoch = randomBytes(16).toString('hex');
 const messages = [];
 const lastSent = new Map();
+const presence = new Map();
+const presenceTtlMs = 12_000;
+const adminToken = Buffer.from(process.env.SA_IRC_ADMIN_TOKEN ?? '');
+const validName = name => typeof name === 'string' && /^[A-Za-z0-9_]{1,16}$/.test(name);
 let cursor = 0;
+
+function prunePresence(now) {
+    for (const [key, user] of presence) {
+        if (now - user.lastSeen >= presenceTtlMs) presence.delete(key);
+    }
+}
+
+function isAdmin(request) {
+    const header = request.headers.authorization;
+    if (adminToken.length < 32 || !header?.startsWith('Bearer ')) return false;
+    const supplied = Buffer.from(header.slice(7));
+    return supplied.length === adminToken.length && timingSafeEqual(supplied, adminToken);
+}
 
 function reply(response, status, value) {
     response.writeHead(status, {
@@ -18,8 +35,21 @@ const server = createServer(async (request, response) => {
     try {
         const url = new URL(request.url, 'http://localhost');
         if (url.pathname === '/health' && request.method === 'GET') return reply(response, 200, { ok: true });
+        if (url.pathname === '/users' && request.method === 'GET') {
+            if (!isAdmin(request)) return reply(response, 403, {});
+            prunePresence(Date.now());
+            const names = [...presence.values()].map(user => user.name).sort((a, b) => a.localeCompare(b));
+            return reply(response, 200, { count: names.length, names });
+        }
         if (url.pathname !== '/messages') return reply(response, 404, {});
         if (request.method === 'GET') {
+            const name = url.searchParams.get('name');
+            if (validName(name)) {
+                const now = Date.now();
+                prunePresence(now);
+                const key = name.toLowerCase();
+                if (presence.has(key) || presence.size < 4096) presence.set(key, { name, lastSeen: now });
+            }
             const after = url.searchParams.get('after');
             const since = after !== null && /^\d{1,16}$/.test(after) ? Number(after) : cursor;
             const pending = url.searchParams.get('epoch') === epoch
@@ -51,7 +81,7 @@ const server = createServer(async (request, response) => {
             chunks.push(chunk);
         }
         const { name, text } = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        if (typeof name !== 'string' || !/^[A-Za-z0-9_]{1,16}$/.test(name)
+        if (!validName(name)
                 || typeof text !== 'string' || !text.trim() || text.length > 256
                 || /[\p{Cc}\p{Cf}§]/u.test(text)) return reply(response, 400, {});
 
