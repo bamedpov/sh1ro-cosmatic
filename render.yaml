@@ -9,5 +9,5 @@ services:
     healthCheckPath: /health
     autoDeployTrigger: off
     envVars:
-      - key: SA_IRC_ADMIN_TOKEN
+      - key: SA_IRC_ADMIN_TOKEN_SHA256
         sync: false

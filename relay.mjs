@@ -1,12 +1,13 @@
 import { createServer } from 'node:http';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const epoch = randomBytes(16).toString('hex');
 const messages = [];
 const lastSent = new Map();
 const presence = new Map();
 const presenceTtlMs = 12_000;
-const adminToken = Buffer.from(process.env.SA_IRC_ADMIN_TOKEN ?? '');
+const configuredHash = process.env.SA_IRC_ADMIN_TOKEN_SHA256 ?? '';
+const adminTokenHash = /^[a-f0-9]{64}$/i.test(configuredHash) ? Buffer.from(configuredHash, 'hex') : null;
 const validName = name => typeof name === 'string' && /^[A-Za-z0-9_]{1,16}$/.test(name);
 let cursor = 0;
 
@@ -18,9 +19,9 @@ function prunePresence(now) {
 
 function isAdmin(request) {
     const header = request.headers.authorization;
-    if (adminToken.length < 32 || !header?.startsWith('Bearer ')) return false;
-    const supplied = Buffer.from(header.slice(7));
-    return supplied.length === adminToken.length && timingSafeEqual(supplied, adminToken);
+    if (!adminTokenHash || !header?.startsWith('Bearer ')) return false;
+    const supplied = createHash('sha256').update(header.slice(7)).digest();
+    return timingSafeEqual(supplied, adminTokenHash);
 }
 
 function reply(response, status, value) {
